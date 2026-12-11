@@ -583,7 +583,7 @@ const TOPICS = {
     mcq:[
       {q:'What is the vertex of y = |x + 5| − 2?', o:['(−5, −2)','(5, −2)','(−5, 2)','(2, −5)'], a:0, why:'x + 5 = 0 when x = −5, so the graph moves left 5. The − 2 outside moves it down 2.'},
       {q:'The graph of y = |x| moves 3 units right and 4 units up. Which equation matches?', o:['y = |x − 3| + 4','y = |x + 3| + 4','y = |x − 4| + 3','y = |x + 4| − 3'], a:0, why:'Right 3 means x − 3 inside the bars (opposite sign). Up 4 means + 4 outside.'}],
-    graph:{a:false, targets:[[1,3,-2],[1,-4,1],[1,0,-5]]}},
+    graph:{a:false, targets:[[1,3,-2],[1,-4,1],[1,0,-5],[1,-2,-3],[1,5,4]]}},
   T3: {n:3, t:'Transformations: Stretches and Reflections', lvl:'High',
     std:[['HSF-BF.B.3','Identify the effect on the graph of replacing f(x) by k f(x) for specific values of k; find the value of k given the graphs.'],['HSF-IF.C.7.b','Graph absolute value functions.']],
     goal:'Quick-graph y = a|x − h| + k: plot the vertex, then use a as the slope on each side.',
@@ -592,7 +592,7 @@ const TOPICS = {
     mcq:[
       {q:'Which graph is narrower than y = |x| and opens down?', o:['y = −3|x|','y = 3|x|','y = −⅓|x|','y = |x| − 3'], a:0, why:'A negative a flips the V down, and |−3| > 1 makes it narrower. −⅓ flips it but makes it wider.'},
       {q:'What is the range of y = −2|x − 1| + 4?', o:['y ≤ 4','y ≥ 4','y ≤ −2','All real numbers'], a:0, why:'a is negative, so the V opens down and the vertex (1, 4) is the highest point. Every output is 4 or less.'}],
-    graph:{a:true, targets:[[2,-1,3],[-1,-3,4],[0.5,0,-2]]}},
+    graph:{a:true, targets:[[2,-1,3],[-1,-3,4],[0.5,0,-2],[-2,2,1],[0.5,-4,-3]]}},
   T4: {n:4, t:'Solving Absolute Value Equations', lvl:'High',
     std:[['HSA-REI.B.3','Solve linear equations and inequalities in one variable.'],['HSA-REI.D.11','Explain why the x-coordinates where y = f(x) and y = g(x) intersect are the solutions of f(x) = g(x), including absolute value functions.']],
     goal:'Solve equations like |x − 3| = 7 by splitting them into two cases.',
@@ -663,10 +663,10 @@ const CHECKPOINTS = [
 const CANVAS_COURSE = 'https://dexterschools.instructure.com/courses/20923';
 const QUIZ_LINKS = {
   T1: '',  // Knowledge Check 1: Intro to Absolute Value Functions
-  T2: '',  // Knowledge Check 2: Transformations (Shifts)
-  T3: '',  // Knowledge Check 3: Stretches and Reflections
-  T4: '',  // Knowledge Check 4: Solving Absolute Value Equations
-  T5: ''   // Knowledge Check 5: Multi-Step Absolute Value Equations
+  T2: 'https://dexterschools.instructure.com/courses/20923/assignments/322903',  // Knowledge Check 2: Transformations (Shifts)
+  T3: 'https://dexterschools.instructure.com/courses/20923/assignments/322900',  // Knowledge Check 3: Stretches and Reflections
+  T4: 'https://dexterschools.instructure.com/courses/20923/assignments/322901',  // Knowledge Check 4: Solving Absolute Value Equations
+  T5: 'https://dexterschools.instructure.com/courses/20923/assignments/322899'   // Knowledge Check 5: Multi-Step Absolute Value Equations
 };
 const QUIZ_NAMES = {T1:'Knowledge Check 1: Intro to Absolute Value Functions', T2:'Knowledge Check 2: Transformations (Shifts)', T3:'Knowledge Check 3: Stretches and Reflections', T4:'Knowledge Check 4: Solving Absolute Value Equations', T5:'Knowledge Check 5: Multi-Step Absolute Value Equations'};
 
@@ -986,7 +986,7 @@ function updateGraph(card){
     if (all) setTimeout(checkSkill, 0);
     ms.className = 'mstat' + (hit ? ' win' : '');
     ms.innerHTML = hit
-      ? `<b>Matched!</b><span>That's y = ${eqHTML(...T).slice(4)}.</span>${dots}${all ? '<span>You matched all 3. Nice work.</span>' : `<button type="button" class="btn fill" data-gnext>Next graph</button>`}`
+      ? `<b>Matched!</b><span>That's y = ${eqHTML(...T).slice(4)}.</span>${dots}${all ? `<span>You matched all ${G.targets.length}. Nice work.</span>` : `<button type="button" class="btn fill" data-gnext>Next graph</button>`}`
       : `<b>Graph ${st.ti+1} of ${G.targets.length}</b><span>Move the sliders until your graph sits on the green one.</span>${dots}`;
   } else {
     ms.className = 'mstat';
@@ -1089,7 +1089,7 @@ function showDay(i){
     h += materialsHTML(x);
   }
   h += fbHTML(dayLbl, 'Questions or feedback about today?', false);
-  h += `<p class="foot">This page moves to the next class on its own, using your device's date. Showing the ${track} day schedule.</p>`;
+  h += `<p class="foot">Swipe sideways or use the arrows to move between classes. This page moves to the next class on its own, using your device's date. Showing the ${track} day schedule.</p>`;
   $('dayView').innerHTML = h;
   document.querySelectorAll('#dayView .gx').forEach(c => { updateGraph(c); gro.observe(c.querySelector('[data-plot]')); });
   renderDays();
@@ -1182,7 +1182,7 @@ document.addEventListener('click', e => {
   const tb = t.closest('[data-track]'); if (tb) { track = tb.dataset.track; store.set('track', track); buildDays(); if (view === 'unit') { renderDays(); showUnit(); } else showDay(home); return; }
   const db = t.closest('.drow'); if (db) { if (view !== 'day') setView('day'); showDay(+db.dataset.i); toTop(); return; }
   const go = t.closest('[data-go]'); if (go) { if (view !== 'day') setView('day'); showDay(+go.dataset.go); toTop(); return; }
-  const nv = t.closest('[data-nav]'); if (nv) { showDay(nv.dataset.nav === 'home' ? home : sel + +nv.dataset.nav); return; }
+  const nv = t.closest('[data-nav]'); if (nv) { if (nv.dataset.nav === 'home') showDay(home); else slideDay(+nv.dataset.nav); return; }
   const ty = t.closest('[data-type]');
   if (ty) { const g = ty.parentElement; g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ty)); g.parentElement.querySelector('input[name=type]').value = ty.dataset.type; return; }
   const gm = t.closest('[data-gmode]');
@@ -1226,9 +1226,67 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   if (view !== 'day' || e.target.closest('input,textarea,select')) return;
-  if (e.key === 'ArrowLeft' && sel > 0) showDay(sel - 1);
-  if (e.key === 'ArrowRight' && sel < DAYS.length - 1) showDay(sel + 1);
+  if (e.key === 'ArrowLeft') slideDay(-1);
+  if (e.key === 'ArrowRight') slideDay(1);
 });
+
+/* ---------- swipe or trackpad-scroll sideways to change class ---------- */
+const NOSWIPE = 'input,textarea,select,.opchip,.strip,.vt-wrap,.eqbox,pre,.vframe,.plot';
+const reduceMotion = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+let sliding = false;
+function settle(){ const dv = $('dayView'); dv.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1), opacity .25s'; dv.style.transform = ''; dv.style.opacity = ''; }
+function bump(dir){ const dv = $('dayView'); if (reduceMotion) return; dv.style.transition = 'transform .12s ease-out'; dv.style.transform = `translateX(${-dir * 18}px)`; setTimeout(settle, 120); }
+function slideDay(dir){
+  const ni = sel + dir, dv = $('dayView');
+  if (sliding || view !== 'day') return;
+  if (ni < 0 || ni >= DAYS.length) { bump(dir); return; }
+  const jump = () => { const top = dv.getBoundingClientRect().top; if (top < 0) { if (EMBED) toTop(); else window.scrollTo({top: Math.max(0, window.scrollY + top - 80)}); } };
+  if (reduceMotion) { showDay(ni); jump(); return; }
+  sliding = true;
+  dv.style.transition = 'transform .17s ease-in, opacity .17s ease-in';
+  dv.style.transform = `translateX(${-dir * 56}px)`; dv.style.opacity = '0';
+  setTimeout(() => {
+    showDay(ni); jump();
+    dv.style.transition = 'none'; dv.style.transform = `translateX(${dir * 56}px)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { settle(); setTimeout(() => { sliding = false; dv.style.transition = ''; }, 260); }));
+  }, 170);
+}
+{
+  const dv = $('dayView');
+  let sx = 0, sy = 0, dx = 0, lock = null, tracking = false;
+  dv.addEventListener('touchstart', e => {
+    tracking = view === 'day' && !sliding && e.touches.length === 1 && !e.target.closest(NOSWIPE);
+    if (!tracking) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; lock = null;
+  }, {passive:true});
+  dv.addEventListener('touchmove', e => {
+    if (!tracking) return;
+    const x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+    if (lock === null && Math.hypot(x, y) > 10) lock = Math.abs(x) > Math.abs(y) * 1.3 ? 'x' : 'y';
+    if (lock !== 'x') return;
+    e.preventDefault(); dx = x;
+    const edge = (dx > 0 && sel === 0) || (dx < 0 && sel === DAYS.length - 1);
+    dv.style.transition = 'none';
+    dv.style.transform = `translateX(${dx * (edge ? .2 : .6)}px)`;
+    dv.style.opacity = String(1 - Math.min(Math.abs(dx) / 700, .3));
+  }, {passive:false});
+  const end = () => {
+    if (!tracking) return; tracking = false;
+    if (lock !== 'x') return;
+    const dir = dx < 0 ? 1 : -1;
+    if (Math.abs(dx) > 70 && sel + dir >= 0 && sel + dir < DAYS.length) slideDay(dir); else settle();
+  };
+  dv.addEventListener('touchend', end); dv.addEventListener('touchcancel', end);
+  let acc = 0, accT = 0, wait = 0;
+  dv.addEventListener('wheel', e => {
+    if (view !== 'day' || e.target.closest(NOSWIPE) || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const now = Date.now(); if (now < wait) return;
+    if (now - accT > 300) acc = 0;
+    accT = now; acc += e.deltaX;
+    if (Math.abs(acc) > 140) { slideDay(acc > 0 ? 1 : -1); acc = 0; wait = now + 800; }
+  }, {passive:false});
+}
 document.addEventListener('submit', async e => {
   const of = e.target.closest('form.opin');
   if (of) {
