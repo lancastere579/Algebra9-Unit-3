@@ -529,6 +529,46 @@ a.row:hover,button.row:hover:not(:disabled),.drow:hover{background-color:light-d
 .linkbtn{font:inherit;color:var(--tint);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media(max-width:760px){.opchip{padding:6px 10px;font-size:13.5px;min-height:34px}.oprail{padding-right:14px}.oprail .opl{display:none}.oprail .sq.op{width:36px;height:36px}.opp{padding:0 14px}.opp .opq{font-size:16.5px}}
 @media(max-width:560px){.opener{grid-template-columns:1fr;gap:12px}.oprail{flex-direction:row;padding:0}.oprail .opl{display:block;font-size:13px}.opp{padding:0}.opp+.opp{border-left:0;border-top:1px solid var(--sep);padding-top:12px}}
+
+/* whiteboard practice */
+.wb{padding:20px 22px 18px}
+.wbh{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sq.wbq{background:#30b0c7;width:44px;height:44px;border-radius:12px}
+.sq.wbq svg{width:22px;height:22px}
+.wbt{flex:1 1 220px}
+.wbt h2{font-size:19px;font-weight:700;letter-spacing:-.015em}
+.wbt p{font-size:14px;color:var(--label2);margin-top:2px;line-height:1.4}
+.wbnav{display:flex;align-items:center;gap:8px}
+.wbpg{font-size:14px;font-weight:600;color:var(--label2);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:84px;text-align:center}
+.wbtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;margin-top:16px;padding-bottom:4px;scrollbar-width:thin}
+.wbpage{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wbp{background:var(--glass2);border:1px solid light-dark(rgba(255,255,255,.6),rgba(255,255,255,.06));border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}
+.wbtop{display:flex;align-items:baseline;gap:10px}
+.wbn{font-size:12px;font-weight:700;color:var(--tint);background:var(--tintFill);border-radius:980px;padding:2px 8px;flex:0 0 auto}
+.wbeq{font:600 19px/1.3 "Iowan Old Style","Palatino Linotype",Georgia,serif;white-space:nowrap;overflow-x:auto}
+.wbeq i{font-style:italic}
+.wbbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
+.wbl{font-size:12px;font-weight:600;color:var(--label2);margin-bottom:4px;display:block}
+.wbtx{width:100%;min-height:150px;resize:vertical;font:inherit;font-size:15px;line-height:30px;padding:0 8px;border:1px solid var(--sep);border-radius:10px;color:var(--label);background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05)) repeating-linear-gradient(transparent 0 29px,var(--sep) 29px 30px);background-attachment:local}
+.wbtx:focus{outline:none;border-color:var(--tintBtn)}
+.wbtx::placeholder{color:var(--label3)}
+.wbplot{position:relative;aspect-ratio:1/1;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05));border:1px solid var(--sep);border-radius:10px;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+.wbplot svg{position:absolute;inset:0;width:100%;height:100%}
+.wbplot svg text{font:10.5px Inter,-apple-system,sans-serif;fill:var(--label2);paint-order:stroke;stroke:var(--card2);stroke-width:3px}
+.wbft{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wbft .btn{min-height:32px;padding:6px 12px;font-size:14px}
+.wbmsg{font-size:13.5px;line-height:1.4;flex:1 1 100%}
+.wbmsg:empty{display:none}
+.wbmsg b{font-weight:600}
+.wbmsg.ok b{color:var(--green)}
+.wbmsg.no b{color:var(--red)}
+.wbans{font-size:13.5px;line-height:1.45;background:color-mix(in srgb,var(--green) 10%,transparent);border-radius:10px;padding:8px 10px}
+.wbans b{font-weight:600}
+.wbdots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.wbdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--fill2);cursor:pointer}
+.wbdots button[aria-current=true]{background:var(--tintBtn);width:20px;border-radius:4px}
+@media(max-width:760px){.wbpage{grid-template-columns:1fr}}
+@media(max-width:420px){.wbbody{grid-template-columns:1fr}.wbtx{min-height:90px}.wbnav{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -730,6 +770,7 @@ if (HOLIDAY) document.documentElement.classList.add('holiday');
 const toTop = () => { if (EMBED) { try { document.body.scrollIntoView({block:'start'}); } catch (e) {} } else window.scrollTo({top:0, behavior:'smooth'}); };
 
 const SV = {
+  wb:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 13l3-4 3 3 4-5M9 20l3-4 3 4"/></svg>',
   chev:'<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg>',
   left:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>',
   right:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>',
@@ -1063,6 +1104,88 @@ function fbHTML(ctx, title, folded){
 }
 
 /* ---------- views ---------- */
+
+/* ---------- whiteboard practice: 5 pages x 4 problems, [a, h, k] for y = a|x - h| + k ---------- */
+const WB = [
+  {t:'Shifts', p:[[1,3,1],[1,-2,-4],[1,0,3],[1,-4,0]]},
+  {t:'Reflections', p:[[-1,0,2],[-1,3,0],[-1,-2,-3],[-1,1,4]]},
+  {t:'Vertical stretches', p:[[2,-1,-3],[3,2,-5],[-2,0,4],[-3,-3,2]]},
+  {t:'Vertical shrinks', p:[[.5,0,-2],[.5,-3,1],[-.5,2,3],[-.5,-1,-1]]},
+  {t:'Mixed', p:[[-2,-4,3],[.5,4,-4],[3,-2,-6],[-1,5,-1]]}
+];
+const WS = {};
+function wbSteps(a, h, k){
+  const s = [];
+  if (a < 0) s.push('Reflect over the x-axis (opens down)');
+  if (Math.abs(a) > 1) s.push(`Vertical stretch by ${fmtN(Math.abs(a))}`);
+  if (Math.abs(a) < 1) s.push(`Vertical shrink by ${fmtN(Math.abs(a))}`);
+  if (h) s.push(h > 0 ? `Right ${fmtN(h)}` : `Left ${fmtN(-h)}`);
+  if (k) s.push(k > 0 ? `Up ${fmtN(k)}` : `Down ${fmtN(-k)}`);
+  if (!s.length) s.push('No transformations');
+  return s;
+}
+function wbHTML(){
+  let n = 0;
+  const pages = WB.map((pg, pi) => `<div class="wbpage" data-wbpage="${pi}" aria-label="Page ${pi+1}: ${esc(pg.t)}">${pg.p.map(([a,h,k]) => { const id = 'wb' + (n++); WS[id] = {a, h, k, v:null, q:null, show:false}; return `<div class="wbp" data-wb="${id}">
+      <div class="wbtop"><span class="wbn">${n}</span><span class="wbeq">${eqHTML(a,h,k)}</span></div>
+      <div class="wbbody">
+        <div><label class="wbl" for="${id}t">Transformations</label><textarea class="wbtx" id="${id}t" placeholder="Left or right? Up or down? Flip? Stretch?"></textarea></div>
+        <div><span class="wbl">Graph it</span><div class="wbplot" data-wbplot role="img" aria-label="Grid for graphing problem ${n}"></div></div>
+      </div>
+      <div class="wbft"><button type="button" class="btn tinted" data-wbact="check">Check graph</button><button type="button" class="btn gray" data-wbact="ans">Answer</button><button type="button" class="btn plain" data-wbact="clear">Clear</button><p class="wbmsg" data-wbmsg></p></div>
+      <div class="wbans" data-wbans hidden><b>Transformations:</b> ${wbSteps(a,h,k).join(' · ')}<br><b>Vertex:</b> (${fmtN(h)}, ${fmtN(k)})</div>
+    </div>`; }).join('')}</div>`).join('');
+  return `<section class="card wb" data-wbcard>
+    <div class="wbh"><span class="sq wbq">${SV.wb}</span><div class="wbt"><h2>Whiteboard practice</h2><p>Write the transformations, then graph. Tap the grid to place the vertex, then tap one more point on the V.</p></div>
+      <div class="wbnav"><button type="button" class="ibtn" data-wbgo="-1" aria-label="Previous page" disabled>${SV.left}</button><span class="wbpg" data-wbpg>Page 1 of ${WB.length}</span><button type="button" class="ibtn" data-wbgo="1" aria-label="Next page">${SV.right}</button></div></div>
+    <div class="wbtrack" data-wbtrack tabindex="0" aria-label="Whiteboard practice pages">${pages}</div>
+    <div class="wbdots">${WB.map((pg,i) => `<button type="button" data-wbdot="${i}" aria-label="Page ${i+1}: ${esc(pg.t)}" aria-current="${i===0}"></button>`).join('')}</div>
+  </section>`;
+}
+const WR = 6;
+function wbDraw(el){
+  const id = el.closest('[data-wb]').dataset.wb, st = WS[id], plot = el;
+  const W = plot.clientWidth, H = plot.clientHeight;
+  if (!W || !H) return;
+  const px = x => (x + WR) / (2*WR) * W, py = y => H - (y + WR) / (2*WR) * H;
+  const pts = (a,h,k) => [-WR-1, h, WR+1].map(x => `${px(x).toFixed(1)},${py(a*Math.abs(x-h)+k).toFixed(1)}`).join(' ');
+  let g = '';
+  for (let i = -WR; i <= WR; i++) {
+    const ax = i === 0;
+    g += `<line x1="${px(i)}" y1="0" x2="${px(i)}" y2="${H}" stroke="${ax ? 'var(--label3)' : 'var(--sep)'}" stroke-width="${ax ? 1.4 : 1}"/><line x1="0" y1="${py(i)}" x2="${W}" y2="${py(i)}" stroke="${ax ? 'var(--label3)' : 'var(--sep)'}" stroke-width="${ax ? 1.4 : 1}"/>`;
+  }
+  for (const v of [-4,4]) g += `<text x="${px(v)}" y="${py(0)+13}" text-anchor="middle">${fmtN(v)}</text><text x="${px(0)-5}" y="${py(v)+4}" text-anchor="end">${fmtN(v)}</text>`;
+  if (st.show) g += `<polyline points="${pts(st.a,st.h,st.k)}" fill="none" stroke="var(--green)" stroke-opacity=".45" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (st.v && st.q && st.q[0] !== st.v[0]) { const a = (st.q[1]-st.v[1]) / Math.abs(st.q[0]-st.v[0]); g += `<polyline points="${pts(a, st.v[0], st.v[1])}" fill="none" stroke="var(--tintBtn)" stroke-width="2.6" stroke-linejoin="round"/>`; }
+  if (st.q) g += `<circle cx="${px(st.q[0])}" cy="${py(st.q[1])}" r="4.5" fill="var(--card)" stroke="var(--tintBtn)" stroke-width="2.2"/>`;
+  if (st.v) g += `<circle cx="${px(st.v[0])}" cy="${py(st.v[1])}" r="5.5" fill="var(--tintBtn)" stroke="var(--card)" stroke-width="2"/>`;
+  plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+const wro = new ResizeObserver(es => es.forEach(e => wbDraw(e.target)));
+function wbPage(card){ const tr = card.querySelector('[data-wbtrack]'); return Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); }
+function wbSync(card){
+  const i = wbPage(card);
+  card.querySelector('[data-wbpg]').textContent = `Page ${i+1} of ${WB.length}`;
+  card.querySelector('[data-wbgo="-1"]').disabled = i <= 0;
+  card.querySelector('[data-wbgo="1"]').disabled = i >= WB.length - 1;
+  card.querySelectorAll('[data-wbdot]').forEach((d,j) => d.setAttribute('aria-current', j === i));
+}
+function wbTo(card, i){ const tr = card.querySelector('[data-wbtrack]'); i = Math.max(0, Math.min(WB.length-1, i)); tr.scrollTo({left: i * tr.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth'}); }
+function wbAct(p, act){
+  const id = p.dataset.wb, st = WS[id], msg = p.querySelector('[data-wbmsg]');
+  if (act === 'clear') { st.v = st.q = null; st.show = false; p.querySelector('.wbtx').value = ''; p.querySelector('[data-wbans]').hidden = true; msg.className = 'wbmsg'; msg.innerHTML = ''; }
+  else if (act === 'ans') { st.show = !st.show; p.querySelector('[data-wbans]').hidden = !st.show; }
+  else if (act === 'check') {
+    if (!st.v || !st.q) { msg.className = 'wbmsg'; msg.innerHTML = st.v ? 'Now tap one more point on the V.' : 'Tap the grid to place the vertex first.'; }
+    else {
+      const a = (st.q[1]-st.v[1]) / Math.abs(st.q[0]-st.v[0]), vOk = st.v[0] === st.h && st.v[1] === st.k, aOk = Math.abs(a - st.a) < 1e-9;
+      if (vOk && aOk) { msg.className = 'wbmsg ok'; msg.innerHTML = '<b>Correct.</b> Your graph matches.'; }
+      else if (vOk) { msg.className = 'wbmsg no'; msg.innerHTML = `<b>Vertex is right.</b> Check the ${Math.sign(a) !== Math.sign(st.a) ? 'direction it opens' : 'steepness'}: from the vertex, go 1 right and ${fmtN(Math.abs(st.a))} ${st.a < 0 ? 'down' : 'up'}.`; }
+      else { msg.className = 'wbmsg no'; msg.innerHTML = '<b>Check the vertex.</b> The number inside the bars moves it the opposite way.'; }
+    }
+  }
+  wbDraw(p.querySelector('[data-wbplot]'));
+}
 function showDay(i){
   sel = i;
   const x = DAYS[i], [st, sc] = status(i), dayLbl = `Algebra 9 · ${fmt(x.d,{weekday:'short'})} ${md(x.d)} (${track} day)`;
@@ -1075,6 +1198,7 @@ function showDay(i){
   if (x.note) h += `<div class="note">${SV.info}<span>${esc(x.note)}</span></div>`;
   h += openerHTML(x);
   h += holidayHTML();
+  if (!x.event) h += wbHTML();
   if (x.event) {
     h += `<div class="card event"><span class="sq exam">${SV.exam}</span><div><h2>${esc(x.event)}</h2><p>${x.event === 'Midterm Exam' ? 'Covers the first semester.' : 'Covers Unit 3: graphing, transformations and solving.'}</p></div></div>` + respHTML(x, i);
   } else {
@@ -1092,6 +1216,8 @@ function showDay(i){
   h += `<p class="foot">Swipe sideways or use the arrows to move between classes. This page moves to the next class on its own, using your device's date. Showing the ${track} day schedule.</p>`;
   $('dayView').innerHTML = h;
   document.querySelectorAll('#dayView .gx').forEach(c => { updateGraph(c); gro.observe(c.querySelector('[data-plot]')); });
+  document.querySelectorAll('#dayView [data-wbplot]').forEach(el => { wbDraw(el); wro.observe(el); });
+  document.querySelectorAll('#dayView [data-wbtrack]').forEach(tr => { let t; tr.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => wbSync(tr.closest('[data-wbcard]')), 60); }, {passive:true}); });
   renderDays();
   const b = document.querySelector('.drow.sel'), box = $('days');
   if (b && box.scrollWidth > box.clientWidth + 4) box.scrollTo({left: b.offsetLeft - box.clientWidth/2 + b.offsetWidth/2, behavior:'smooth'});
@@ -1171,6 +1297,15 @@ document.addEventListener('click', e => {
   }
   const os = t.closest('[data-opshow]');
   if (os) { const pp = os.closest('.opp'), o = OPENERS[+pp.dataset.op][+pp.dataset.k], msg = pp.querySelector('.opmsg'); msg.className = 'opmsg'; msg.innerHTML = `<b>Answer: ${esc(fmtN(o.a))}.</b> ${esc(o.why)}`; return; }
+  const wp = t.closest('[data-wbplot]');
+  if (wp) { const st = WS[wp.closest('[data-wb]').dataset.wb], r = wp.getBoundingClientRect(); const gx = Math.round((e.clientX - r.left) / r.width * 2*WR - WR), gy = Math.round(WR - (e.clientY - r.top) / r.height * 2*WR);
+    const pt = [Math.max(-WR, Math.min(WR, gx)), Math.max(-WR, Math.min(WR, gy))];
+    if (!st.v || st.q) { st.v = pt; st.q = null; } else if (pt[0] !== st.v[0]) st.q = pt;
+    const m = wp.closest('[data-wb]').querySelector('[data-wbmsg]'); m.className = 'wbmsg'; m.innerHTML = st.q ? '' : 'Now tap one more point on the V.';
+    wbDraw(wp); return; }
+  const wa = t.closest('[data-wbact]'); if (wa) { wbAct(wa.closest('[data-wb]'), wa.dataset.wbact); return; }
+  const wg = t.closest('[data-wbgo]'); if (wg) { const c = wg.closest('[data-wbcard]'); wbTo(c, wbPage(c) + +wg.dataset.wbgo); return; }
+  const wd = t.closest('[data-wbdot]'); if (wd) { wbTo(wd.closest('[data-wbcard]'), +wd.dataset.wbdot); return; }
   const vp = t.closest('.vplay');
   if (vp) {
     const f = document.createElement('iframe');
@@ -1225,13 +1360,13 @@ document.addEventListener('change', e => {
   if (nn) nn.closest('.srow').querySelectorAll('.num').forEach(i => { i.disabled = nn.checked; if (nn.checked) { i.value = ''; i.classList.remove('ok','bad'); } });
 });
 document.addEventListener('keydown', e => {
-  if (view !== 'day' || e.target.closest('input,textarea,select')) return;
+  if (view !== 'day' || e.target.closest('input,textarea,select,[data-wbtrack]')) return;
   if (e.key === 'ArrowLeft') slideDay(-1);
   if (e.key === 'ArrowRight') slideDay(1);
 });
 
 /* ---------- swipe or trackpad-scroll sideways to change class ---------- */
-const NOSWIPE = 'input,textarea,select,.opchip,.strip,.vt-wrap,.eqbox,pre,.vframe,.plot';
+const NOSWIPE = 'input,textarea,select,.opchip,.strip,.vt-wrap,.eqbox,pre,.vframe,.plot,.wbtrack';
 const reduceMotion = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 let sliding = false;
 function settle(){ const dv = $('dayView'); dv.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1), opacity .25s'; dv.style.transform = ''; dv.style.opacity = ''; }
